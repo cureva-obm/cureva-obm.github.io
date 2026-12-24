@@ -1,0 +1,72 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3g_--wqrn6bv7.js"
+3:I[42012,["$2"],"default"]
+4:I[82825,["$2"],"default"]
+5:I[70119,["$2"],"default"]
+6:"/_next/static/chunks/12zzghlqdi8c5.js"
+7:I[39756,["$6"],"default"]
+8:I[37457,["$6"],"default"]
+9:"/_next/static/chunks/1by0ml_o1okst.js"
+a:"/_next/static/chunks/1jkkr_284b_mt.js"
+b:I[15787,["$2","$9","$a"],"default"]
+c:I[22016,["$2","$9","$a"],""]
+d:I[66274,["$2"],"default"]
+e:I[93610,["$2"],"default"]
+17:I[52015,["$2","$9","$a"],"default"]
+22:"ViewportBoundary"
+23:I[97367,["$6"],"$22"]
+24:"MetadataBoundary"
+25:I[97367,["$6"],"$24"]
+26:"$Sreact.suspense"
+:HL["/_next/static/chunks/4318rnqtqsq5_.css","style"]
+:HL["/fonts/geologica-cyrillic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/fonts/geologica-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+10:X
+13:X
+13:C
+16:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"children":[["$","$Lb",null,{"names":["bot","quiet"]}],["$","section",null,{"className":"section project-head","data-scene":"bot","children":["$","div",null,{"className":"copy","children":[["$","$Lc",null,{"className":"text-link","href":"/projects","children":"Назад в музей"}],["$","h1",null,{"children":"Бот для записи"}],["$","p",null,{"className":"lead","children":"Концепт Telegram-бота, который записывает клиентов без менеджера."}],["$","div",null,{"className":"facts","children":[["$","span",null,{"className":"kind","children":"Концепт"}],["$","span",null,{"children":"Telegram-боты, Автоматизация"}]]}],["$","$L17",null,{"url":null,"name":"Бот для записи"}]]}]}],false,["$","div",null,{"className":"block project-body","data-scene":"quiet","children":[["$","section",null,{"className":"project-row","children":["$L18","$L19"]}],"$L1a","$L1b","$L1c","$L1d"]}]]}],["$L1e","$L1f"],"$L20"]}],"p":"$@21","v":null,"s":"$10"}}]]
+14:[["children",{"s":{"n":"slug","t":"d","k":"booking-assistant","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@15","v":"$13","s":"$10"},"c":"$Q16"}]]
+11:[["children",{"s":"projects","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@12","v":"$13","s":"$10"},"c":"$Q14"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/4318rnqtqsq5_.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3g_--wqrn6bv7.js","async":true}]],["$","html",null,{"lang":"ru","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preload","href":"/fonts/geologica-cyrillic.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/fonts/geologica-latin.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Перейти к содержанию"}],["$","$L3",null,{}],["$","$L4",null,{}],["$","$L5",null,{}],["$","main",null,{"id":"main","children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","div",null,{"className":"page","children":["$","$L8",null,{}]}],"templateStyles":[],"templateScripts":null,"notFound":[["$","section",null,{"className":"section","data-scene":"lost","style":{"minHeight":"100svh"},"children":[["$","$Lb",null,{"names":["lost"]}],["$","div",null,{"className":"copy","children":[["$","h1",null,{"style":{"fontSize":"var(--title-2)"},"children":"Такой страницы нет"}],["$","p",null,{"className":"lead","children":"Возможно, в адресе опечатка или страница переехала."}],["$","div",null,{"className":"actions","children":[["$","$Lc",null,{"className":"button chrome","href":"/","children":"На главную"}],["$","$Lc",null,{"className":"button glass","href":"/projects","children":"Войти в музей"}]]}]]}]]}],[]]}]}],["$","footer",null,{"className":"footer","children":[["$","svg",null,{"className":"footer-logo","viewBox":"0 0 365 84","preserveAspectRatio":"xMinYMid meet","fill":"currentColor","fillRule":"evenodd","role":"img","aria-label":"VIRON","children":[["$","path",null,{"d":"M0 0H16L33.13 40.01A14 14 0 0 0 58.87 40.01L76 0H92L56 84H36Z"}],["$","circle",null,{"cx":"46","cy":"34.5","r":"9"}],[["$","path","M106 0H122V84H106Z",{"d":"M106 0H122V84H106Z"}],["$","path","M140 0H176A26 26 0 0 1 181.6 51.4L195.6 84H178.2L164.2 52H156V84H140ZM156 16V36H176A10 10 0 0 0 176 16Z",{"d":"M140 0H176A26 26 0 0 1 181.6 51.4L195.6 84H178.2L164.2 52H156V84H140ZM156 16V36H176A10 10 0 0 0 176 16Z"}],["$","path","M252 0A42 42 0 1 1 252 84A42 42 0 1 1 252 0ZM252 16A26 26 0 1 0 252 68A26 26 0 1 0 252 16Z",{"d":"M252 0A42 42 0 1 1 252 84A42 42 0 1 1 252 0ZM252 16A26 26 0 1 0 252 68A26 26 0 1 0 252 16Z"}],["$","path","M312 0H329L349 46.7V0H365V84H348L328 37.3V84H312Z",{"d":"M312 0H329L349 46.7V0H365V84H348L328 37.3V84H312Z"}]]]}],["$","nav",null,{"aria-label":"Меню в подвале","children":[[["$","$Lc","/projects",{"href":"/projects","children":"Проекты"}],["$","$Lc","/services",{"href":"/services","children":"Услуги"}],["$","$Lc","/about",{"href":"/about","children":"О студии"}]],["$","$Lc",null,{"href":"/contact","children":"Контакты"}]]}],["$","ul",null,{"children":[["$","li","https://t.me/cureva",{"children":["$","a",null,{"href":"https://t.me/cureva","target":"_blank","rel":"noopener noreferrer","children":["@cureva",["$","span",null,{"className":"sr-only","children":[": ","Владислав Морозов"," в Telegram, откроется в новой вкладке"]}]]}]}],["$","li","https://t.me/senchikthis",{"children":["$","a",null,{"href":"https://t.me/senchikthis","target":"_blank","rel":"noopener noreferrer","children":["@senchikthis",["$","span",null,{"className":"sr-only","children":[": ","Сенчик"," в Telegram, откроется в новой вкладке"]}]]}]}]]}],["$","$Ld",null,{}]]}],["$","$Le",null,{}]]}]]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L23",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#050505"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$26",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Бот для записи (концепт) | VIRON"}],["$","meta","1",{"name":"description","content":"Концепт Telegram-бота, который записывает клиентов без менеджера."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","3",{"rel":"canonical","href":"https://cureva-obm.github.io/projects/booking-assistant"}],["$","meta","4",{"name":"format-detection","content":"telephone=no"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"VIRON"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"black"}],"$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39","$L3a","$L3b"]}]}],null]}],null]}],"p":"$@3c","v":null,"s":"$10"}},"u":"$@3d","b":"LjxQb6gZLPYWCbV_kj046"}
+3e:I[11313,["$2","$9","$a"],"default"]
+3f:I[97367,["$6"],"OutletBoundary"]
+41:I[27201,["$6"],"IconMark"]
+18:["$","h2",null,{"children":"Задача"}]
+19:["$","div",null,{"children":["$","p",null,{"children":"Показать, как клиент мог бы записаться прямо в привычном чате."}]}]
+1a:["$","section",null,{"className":"project-row","children":[["$","h2",null,{"children":"Решение"}],["$","div",null,{"children":["$","p",null,{"children":"Бот задаёт по одному вопросу и предлагает готовые ответы, поэтому запись занимает несколько касаний."}]}]]}]
+1b:["$","section",null,{"className":"project-row","children":[["$","h2",null,{"children":"Возможности"}],["$","div",null,{"children":["$","ul",null,{"children":[["$","li","Выбор услуги",{"children":"Выбор услуги"}],["$","li","Выбор дня и времени",{"children":"Выбор дня и времени"}],["$","li","Итог записи перед подтверждением",{"children":"Итог записи перед подтверждением"}]]}]}]]}]
+1c:["$","section",null,{"aria-label":"Демонстрация","children":["$","$L3e",null,{}]}]
+1d:["$","div",null,{"className":"actions","children":[["$","$L17",null,{"url":null,"name":"Бот для записи"}],["$","$Lc",null,{"className":"button glass","href":"/projects","children":"Вернуться в музей"}]]}]
+1e:["$","script","script-0",{"src":"/_next/static/chunks/1by0ml_o1okst.js","async":true}]
+1f:["$","script","script-1",{"src":"/_next/static/chunks/1jkkr_284b_mt.js","async":true}]
+20:["$","$L3f",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@40"}]}]
+27:["$","meta","8",{"property":"og:title","content":"Бот для записи (концепт) | VIRON"}]
+28:["$","meta","9",{"property":"og:description","content":"Концепт Telegram-бота, который записывает клиентов без менеджера."}]
+29:["$","meta","10",{"property":"og:site_name","content":"VIRON"}]
+2a:["$","meta","11",{"property":"og:locale","content":"ru_RU"}]
+2b:["$","meta","12",{"property":"og:image","content":"https://cureva-obm.github.io/opengraph-image.png?864f09a4b9f87c0e"}]
+2c:["$","meta","13",{"property":"og:image:type","content":"image/png"}]
+2d:["$","meta","14",{"property":"og:image:width","content":"1200"}]
+2e:["$","meta","15",{"property":"og:image:height","content":"630"}]
+2f:["$","meta","16",{"property":"og:image:alt","content":"VIRON — студия цифрового дизайна и разработки"}]
+30:["$","meta","17",{"property":"og:type","content":"website"}]
+31:["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}]
+32:["$","meta","19",{"name":"twitter:title","content":"Бот для записи (концепт) | VIRON"}]
+33:["$","meta","20",{"name":"twitter:description","content":"Концепт Telegram-бота, который записывает клиентов без менеджера."}]
+34:["$","meta","21",{"name":"twitter:image","content":"https://cureva-obm.github.io/opengraph-image.png?864f09a4b9f87c0e"}]
+35:["$","meta","22",{"name":"twitter:image:alt","content":"VIRON — студия цифрового дизайна и разработки"}]
+36:["$","meta","23",{"name":"twitter:image:type","content":"image/png"}]
+37:["$","meta","24",{"name":"twitter:image:width","content":"1200"}]
+38:["$","meta","25",{"name":"twitter:image:height","content":"630"}]
+39:["$","link","26",{"rel":"icon","href":"/icon.svg?icon.2-iii75yl7ljm.svg","sizes":"any","type":"image/svg+xml"}]
+3a:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-icon.png?0c5a2df1a8e13181","type":"image/png","sizes":"180x180"}]
+3b:["$","$L41","28",{}]
+10:300
+40:null
+3d:true
+10:C
+15:"$undefined"
+12:"$undefined"
+f:"$undefined"
+3c:"$undefined"
+21:"$undefined"
