@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Ffor\u002F[trade]","\u002Fprojects\u002F[slug]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

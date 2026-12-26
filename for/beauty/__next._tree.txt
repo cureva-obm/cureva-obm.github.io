@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/3zgdccd6qkvih.css","style"]
+:HL["/fonts/geologica-cyrillic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/fonts/geologica-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"trade","t":"d","k":"beauty","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"for","h":262208,"c":"$Q2"}]]
+0:{"b":"VMlrz-j1pk1js88qSSgE-","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
