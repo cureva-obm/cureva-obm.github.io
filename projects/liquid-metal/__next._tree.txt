@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/3-1s9og2ux84o.css","style"]
+:HL["/_next/static/chunks/07zymrajftf3p.css","style"]
 :HL["/fonts/geologica-cyrillic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 :HL["/fonts/geologica-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"liquid-metal","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":262208,"c":"$Q2"}]]
-0:{"b":"BeHvTSYT6_ZsSsiAMohIR","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"V1ainhSO1Cs3I35G0pfRy","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
