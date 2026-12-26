@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Часы Verglas</title>
+<meta name="claude:search" content="Магазин люксовых часов на русском языке, который открывается фильмом по прокрутке: золотой турбийон падает на замёрзшее альпийское озеро, пробивает лёд, опускается к голубым кристаллам, и циферблат переходит в 3D-модель. Ниже часы разбираются в воздухе на девять слоёв и собираются снова, в каталоге двенадцать моделей в снегу и льду с фильтрами, корзина и оформление заказа, а заиндевевшее стекло можно протереть рукой. Ночной синий, светлый фирн и золото цвета шампань.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b0e">
+<meta name="description" content="Золотой турбийон падает на замёрзшее озеро, пробивает лёд и раскрывается в 3D. Каталог из двенадцати моделей.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Часы Verglas">
+<meta property="og:description" content="Золотой турбийон падает на замёрзшее озеро, пробивает лёд и раскрывается в 3D.">
+<meta property="og:url" content="https://cureva-obm.github.io/verglas/">
+<meta property="og:image" content="https://cureva-obm.github.io/verglas/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/jost-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="jump" href="#piece">Перейти к магазину</a>
+
+<header class="top">
+  <nav aria-label="Разделы">
+    <a href="#catalogue">Каталог</a>
+    <a href="#inside" class="wide">Устройство</a>
+    <a href="#piece" class="wide">3D</a>
+  </nav>
+  <a class="brand" href="#film" aria-label="Verglas, вернуться в начало">Verglas</a>
+  <button id="bagOpen" class="bagbtn" type="button" aria-haspopup="dialog">Корзина <span id="bagCount">0</span></button>
+</header>
+
+<main>
+<section id="film" class="film" aria-label="Фильм: часы падают сквозь лёд замёрзшего озера">
+  <div id="piece" class="anchor" tabindex="-1"></div>
+  <div class="stage">
+    <h2 id="pName" class="giant">Полынья</h2>
+    <div class="photo" aria-hidden="true"></div>
+    <canvas id="viewer" class="viewer" aria-label="Часы в 3D. Потяните, чтобы повернуть."></canvas>
+    <div id="reel" class="frames" aria-hidden="true"><canvas id="gl"></canvas><canvas id="frames"></canvas></div>
+    <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+    <div class="cap cap-hero" data-in="-1" data-out="60">
+      <h1>Турбийон «Полынья»</h1>
+      <p>Названы в честь открытой воды, которая не замерзает среди морского льда.</p>
+    </div>
+    <div class="cap cap-left" data-in="74" data-out="101">
+      <h2>Одно озеро. Одно падение.</h2>
+      <p>Лёд стоит четырнадцать часов и прозрачен, как оконное стекло.</p>
+    </div>
+    <div class="cap cap-right" data-in="172" data-out="198">
+      <h2>Подо льдом они идут.</h2>
+      <p>Задняя крышка из сапфира: видно, как работает механизм.</p>
+    </div>
+    <div class="cap cap-final" data-in="242" data-out="279">
+      <h2>ТОЧНОСТЬ БЕЗ ПРЕДЕЛОВ.</h2>
+      <p>Созданы, чтобы выдержать время.<br>Задуманы, чтобы его превзойти.</p>
+    </div>
+
+    <div class="gauge" aria-hidden="true"><i id="gaugeMark"></i><span id="gaugeText">Листайте</span></div>
+    <button id="skip" class="skip" type="button">Пропустить</button>
+    <div id="load" class="load" role="status" aria-label="Фильм загружается"><i></i></div>
+
+    <div class="piece" id="pieceUi" inert>
+      <div class="views" id="views" role="group" aria-label="Рассмотреть деталь"></div>
+      <div class="make">
+        <p id="pLine"></p>
+        <fieldset><legend>Циферблат: <b id="dialName"></b></legend><div class="sw" id="dials"></div></fieldset>
+        <fieldset><legend>Корпус: <b id="caseName"></b></legend><div class="sw" id="cases"></div></fieldset>
+      </div>
+      <div class="buy"><p class="price" id="pPrice"></p><button id="addPiece" class="cta" type="button">В корзину</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="still" class="still" hidden aria-label="Фильм в кадрах"></section>
+
+<section id="inside" class="inside" aria-label="Часы по деталям">
+  <div class="instage">
+    <canvas id="parts" role="img" aria-label="Часы раскрываются в воздухе: стекло, безель, стрелки, циферблат, турбийон, корпус, механизм, ротор и задняя крышка. Затем они собираются, повернувшись задней крышкой"></canvas>
+    <div class="incap in-a"><h2>Девять слоёв одних часов</h2><p><span class="move">Листайте дальше. Часы раскроются в воздухе, замрут и соберутся, повернувшись задней крышкой.</span><span class="calm">Все слои «Полыньи» в том порядке, в котором их собирают.</span></p></div>
+    <ul class="labels" id="labels"></ul>
+    <div class="incap in-b">
+      <h2>Сторона, которую видите только вы</h2>
+      <p>Ротор из золота цвета шампань, мосты с женевским узором, рубиновые камни и воронёные винты под вторым сапфировым стеклом.</p>
+      <dl>
+        <div><dt>Корпус</dt><dd>40 мм, толщина 11,4 мм</dd></div>
+        <div><dt>Водозащита</dt><dd>300 м</dd></div>
+        <div><dt>Запас хода</dt><dd>72 часа</dd></div>
+        <div><dt>Стекло</dt><dd>Выпуклый сапфир с двух сторон</dd></div>
+        <div><dt>Камни</dt><dd>12 бриллиантов круглой огранки</dd></div>
+        <div><dt>Браслет</dt><dd>Трёхрядный, раскладная застёжка</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="catalogue" class="cat" data-tone="light">
+  <div class="cathead">
+    <h2>Двенадцать моделей, двенадцать видов льда</h2>
+    <form class="ask" id="ask">
+      <p>Показать часы <select id="fDial" aria-label="Циферблат"></select> <select id="fCase" aria-label="Корпус"></select>, <select id="fSort" aria-label="Порядок"></select>.</p>
+      <p id="count" class="count" role="status"></p>
+    </form>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="glass" class="glass" aria-label="Заиндевевшее стекло">
+  <img src="img/window.webp" alt="«Полынья» с бордовым циферблатом в золотом корпусе среди кристаллов льда за заиндевевшим стеклом" loading="lazy" width="1600" height="900">
+  <canvas id="pane" aria-hidden="true"></canvas>
+  <div class="glasscap"><h2>Протрите стекло</h2><p>Проведите по нему пальцем<span class="mouse"> или мышью</span>. Секунд через десять иней нарастёт снова.</p><button type="button" id="wipe" class="link">Очистить всё</button></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="brand">Verglas</p>
+    <p class="footlinks"><button type="button" class="link" id="mineOpen">Ваши заказы</button><button type="button" class="link" id="deskOpen" hidden>Заказы покупателей</button><claude-share></claude-share></p>
+  </div>
+  <div class="pass">
+    <div id="qr" class="qr"></div>
+    <div><h2 id="passTitle">Откройте на телефоне</h2><p id="passText">Наведите камеру на код или отправьте ссылку.</p><button type="button" class="link" id="copyLink">Скопировать ссылку</button><p id="copySay" class="say" role="status"></p></div>
+  </div>
+  <div>
+    <p class="preview">Это предварительная версия магазина. Модели, характеристики и цены приведены для примера. Деньги не списываются, и часы не отправляются.</p>
+    <p>Горы построены по открытым данным о высотах вокруг озера Эшинензе в Швейцарии (Terrain Tiles, Mapzen и соавторы, хостинг AWS).</p>
+  </div>
+</footer>
+
+<dialog id="bag" class="bag" aria-labelledby="bagTitle">
+  <div class="baghead"><h2 id="bagTitle">Корзина</h2><button type="button" id="bagClose" class="link">Закрыть</button></div>
+  <ul id="bagList"></ul>
+  <div class="bagfoot"><p><span>Итого</span><b id="bagTotal"></b></p><button type="button" id="toOrder" class="cta">Оформить заказ</button></div>
+</dialog>
+
+<dialog id="order" class="order" aria-labelledby="orderTitle">
+  <aside class="sum" aria-label="Что вы заказываете">
+    <img id="sumPic" alt="">
+    <div class="sumtxt"><ul id="sumList"></ul><dl><div><dt>Доставка</dt><dd id="sumWay"></dd></div><div class="tot"><dt>Итого</dt><dd id="sumTotal"></dd></div></dl></div>
+  </aside>
+  <div class="flow">
+    <div class="flowhead"><h2 id="orderTitle" tabindex="-1">Оформление заказа</h2><button type="button" id="orderClose" class="link">Вернуться в магазин</button></div>
+    <form id="orderForm" novalidate>
+      <section class="st" data-st="0">
+        <h3><button type="button" class="again">Доставка</button></h3><p class="said"></p>
+        <div class="in">
+          <fieldset class="picks"><legend class="hid">Как доставить часы?</legend><div id="ways"></div></fieldset>
+          <div class="addr" id="addr">
+            <label class="f w2"><span>Страна</span><select name="country" autocomplete="country" required></select></label>
+            <label class="f"><span>Город</span><input name="city" autocomplete="address-level2" maxlength="80" required></label>
+            <label class="f"><span>Индекс</span><input name="zip" autocomplete="postal-code" maxlength="16" placeholder="Если есть"></label>
+            <label class="f w2"><span>Улица и дом</span><input name="street" autocomplete="address-line1" maxlength="140" required></label>
+            <label class="f w2"><span>Квартира, этаж, подъезд</span><input name="flat" autocomplete="address-line2" maxlength="80" placeholder="Необязательно"></label>
+          </div>
+          <button type="button" class="cta next">Перейти к контактам</button>
+        </div>
+      </section>
+      <section class="st" data-st="1">
+        <h3><button type="button" class="again">Контакты</button></h3><p class="said"></p>
+        <div class="in">
+          <label class="f w2"><span>Имя и фамилия</span><input name="name" autocomplete="name" maxlength="100" required></label>
+          <label class="f"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+7 900 000-00-00" required></label>
+          <label class="f"><span>Электронная почта для чека</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Необязательно"></label>
+          <label class="f w2"><span>Обхват запястья, чтобы браслет сразу подошёл</span><select name="wrist"></select></label>
+          <button type="button" class="cta next">Перейти к оплате</button>
+        </div>
+      </section>
+      <section class="st" data-st="2">
+        <h3><button type="button" class="again">Оплата</button></h3><p class="said"></p>
+        <div class="in">
+          <fieldset class="picks"><legend class="hid">Как вы хотите оплатить?</legend><div id="pays"></div></fieldset>
+          <label class="f w2"><span>Пожелания к заказу</span><textarea name="note" rows="2" maxlength="500" placeholder="Необязательно"></textarea></label>
+          <p class="fail" id="orderFail" role="alert"></p>
+          <button type="submit" class="cta" id="place">Оформить заказ</button>
+          <p class="fine">Имя, телефон и адрес нужны только для этого заказа. <span class="preview">Это предварительная версия магазина: деньги не спишутся и часы не отправятся.</span></p>
+        </div>
+      </section>
+    </form>
+    <section class="done" id="orderDone" hidden>
+      <p class="no" id="doneNo"></p>
+      <p id="doneText"></p>
+      <div class="acts" id="doneSend" hidden></div>
+      <dl id="doneList"></dl>
+      <div class="acts"><a class="cta" id="payNow" target="_blank" rel="noopener" hidden>Оплатить картой</a><button type="button" class="link" id="doneMine">Посмотреть ваши заказы</button></div>
+    </section>
+    <section class="mine" id="orderMine" hidden><ul id="mineList"></ul></section>
+  </div>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
