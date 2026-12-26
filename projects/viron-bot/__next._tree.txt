@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/1egsqt51z7wqq.css","style"]
+:HL["/_next/static/chunks/2toat_76s9g4z.css","style"]
 :HL["/fonts/geologica-cyrillic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 :HL["/fonts/geologica-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"viron-bot","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":262208,"c":"$Q2"}]]
-0:{"b":"fKI6ybbMklYu7y0Rcg738","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"zvBjYGbIXc15g5YLb2dE3","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
