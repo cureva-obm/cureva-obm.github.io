@@ -1,70 +1,35 @@
-1:"$Sreact.fragment"
-2:"/_next/static/chunks/1oe4l2vvyk1ft.js"
-3:I[42012,["$2"],"default"]
-4:I[82825,["$2"],"default"]
-5:I[70119,["$2"],"default"]
-6:"/_next/static/chunks/12zzghlqdi8c5.js"
-7:I[39756,["$6"],"default"]
-8:I[37457,["$6"],"default"]
-9:"/_next/static/chunks/1by0ml_o1okst.js"
-a:"/_next/static/chunks/3gfn55sd7oy9h.js"
-b:I[15787,["$2","$9","$a"],"default"]
-c:I[22016,["$2","$9","$a"],""]
-d:I[66274,["$2"],"default"]
-e:I[93610,["$2"],"default"]
-17:I[52015,["$2","$9","$a"],"default"]
-18:I[164,["$2","$9","$a"],"default"]
-21:"ViewportBoundary"
-22:I[97367,["$6"],"$21"]
-23:"MetadataBoundary"
-24:I[97367,["$6"],"$23"]
-25:"$Sreact.suspense"
-:HL["/_next/static/chunks/34x19ph_nrjjm.css","style"]
-:HL["/fonts/geologica-cyrillic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
-:HL["/fonts/geologica-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
-10:X
-13:X
-13:C
-16:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"children":[["$","$Lb",null,{"names":["drop"],"flow":false}],["$","section",null,{"className":"section project-head story","data-scene":"drop","children":["$","div",null,{"className":"copy","children":[["$","$Lc",null,{"className":"text-link","href":"/projects","children":"Назад в музей"}],["$","h1",null,{"children":"Жидкий металл"}],["$","p",null,{"className":"lead","children":"Этюд о хроме в реальном времени. На этом же движке работает металл на сайте."}],["$","div",null,{"className":"facts","children":[["$","span",null,{"className":"kind","children":"Демо"}],["$","span",null,{"children":"3D"}]]}],["$","$L17",null,{"url":null,"name":"Жидкий металл"}]]}]}],["$","section",null,{"className":"section metal-section story","aria-label":"Демонстрация","children":["$","$L18",null,{}]}],["$","div",null,{"className":"block project-body","data-scene":"quiet","children":["$L19","$L1a","$L1b",false,"$L1c"]}]]}],["$L1d","$L1e"],"$L1f"]}],"p":"$@20","v":null,"s":"$10"}}]]
-14:[["children",{"s":{"n":"slug","t":"d","k":"liquid-metal","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@15","v":"$13","s":"$10"},"c":"$Q16"}]]
-11:[["children",{"s":"projects","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@12","v":"$13","s":"$10"},"c":"$Q14"}]]
-0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/34x19ph_nrjjm.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1oe4l2vvyk1ft.js","async":true}]],["$","html",null,{"lang":"ru","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preload","href":"/fonts/geologica-cyrillic.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/fonts/geologica-latin.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Перейти к содержанию"}],["$","$L3",null,{}],["$","$L4",null,{}],["$","$L5",null,{}],["$","main",null,{"id":"main","children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","div",null,{"className":"page","children":["$","$L8",null,{}]}],"templateStyles":[],"templateScripts":null,"notFound":[["$","section",null,{"className":"section","data-scene":"lost","style":{"minHeight":"100svh"},"children":[["$","$Lb",null,{"names":["lost"],"flow":true}],["$","div",null,{"className":"copy","children":[["$","h1",null,{"style":{"fontSize":"var(--title-2)"},"children":"Такой страницы нет"}],["$","p",null,{"className":"lead","children":"Возможно, в адресе опечатка или страница переехала."}],["$","div",null,{"className":"actions","children":[["$","$Lc",null,{"className":"button chrome","href":"/","children":"На главную"}],["$","$Lc",null,{"className":"button glass","href":"/projects","children":"Войти в музей"}]]}]]}]]}],[]]}]}],["$","footer",null,{"className":"footer","children":[["$","svg",null,{"className":"footer-logo","viewBox":"0 0 365 84","preserveAspectRatio":"xMinYMid meet","fill":"currentColor","fillRule":"evenodd","role":"img","aria-label":"VIRON","children":[["$","path",null,{"d":"M0 0H16L33.13 40.01A14 14 0 0 0 58.87 40.01L76 0H92L56 84H36Z"}],["$","circle",null,{"cx":"46","cy":"34.5","r":"9"}],[["$","path","M106 0H122V84H106Z",{"d":"M106 0H122V84H106Z"}],["$","path","M140 0H176A26 26 0 0 1 181.6 51.4L195.6 84H178.2L164.2 52H156V84H140ZM156 16V36H176A10 10 0 0 0 176 16Z",{"d":"M140 0H176A26 26 0 0 1 181.6 51.4L195.6 84H178.2L164.2 52H156V84H140ZM156 16V36H176A10 10 0 0 0 176 16Z"}],["$","path","M252 0A42 42 0 1 1 252 84A42 42 0 1 1 252 0ZM252 16A26 26 0 1 0 252 68A26 26 0 1 0 252 16Z",{"d":"M252 0A42 42 0 1 1 252 84A42 42 0 1 1 252 0ZM252 16A26 26 0 1 0 252 68A26 26 0 1 0 252 16Z"}],["$","path","M312 0H329L349 46.7V0H365V84H348L328 37.3V84H312Z",{"d":"M312 0H329L349 46.7V0H365V84H348L328 37.3V84H312Z"}]]]}],["$","nav",null,{"aria-label":"Меню в подвале","children":[[["$","$Lc","/projects",{"href":"/projects","children":"Проекты"}],["$","$Lc","/services",{"href":"/services","children":"Услуги"}],["$","$Lc","/about",{"href":"/about","children":"О студии"}]],["$","$Lc",null,{"href":"/contact","children":"Контакты"}]]}],["$","ul",null,{"children":[["$","li","https://t.me/cureva",{"children":["$","a",null,{"href":"https://t.me/cureva","target":"_blank","rel":"noopener noreferrer","children":["@cureva",["$","span",null,{"className":"sr-only","children":[": ","Владислав Морозов"," в Telegram, откроется в новой вкладке"]}]]}]}],["$","li","https://t.me/senchikthis",{"children":["$","a",null,{"href":"https://t.me/senchikthis","target":"_blank","rel":"noopener noreferrer","children":["@senchikthis",["$","span",null,{"className":"sr-only","children":[": ","Сенчик"," в Telegram, откроется в новой вкладке"]}]]}]}]]}],["$","$Ld",null,{}]]}],["$","$Le",null,{}]]}]]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#050505"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$25",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Жидкий металл (демо) | VIRON"}],["$","meta","1",{"name":"description","content":"Этюд о хроме в реальном времени. На этом же движке работает металл на сайте."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","3",{"rel":"canonical","href":"https://cureva-obm.github.io/projects/liquid-metal"}],["$","meta","4",{"name":"format-detection","content":"telephone=no"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"VIRON"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"black"}],"$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39","$L3a"]}]}],null]}],null]}],"p":"$@3b","v":null,"s":"$10"}},"u":"$@3c","b":"ah2E0kZ3wQAT3FxdB4VMv"}
-3d:I[97367,["$6"],"OutletBoundary"]
-3f:I[27201,["$6"],"IconMark"]
-19:["$","section",null,{"className":"project-row","children":[["$","h2",null,{"children":"Задача"}],["$","div",null,{"children":["$","p",null,{"children":"Превращать один предмет в другой без склеек, какими бы ни были формы."}]}]]}]
-1a:["$","section",null,{"className":"project-row","children":[["$","h2",null,{"children":"Решение"}],["$","div",null,{"children":["$","p",null,{"children":"Каждая форма задана математическим полем расстояний, а не сеткой. Поля смешиваются в любой пропорции, поэтому ноутбук перетекает в процессор через настоящее жидкое состояние."}]}]]}]
-1b:["$","section",null,{"className":"project-row","children":[["$","h2",null,{"children":"Возможности"}],["$","div",null,{"children":["$","ul",null,{"children":[["$","li","Семь форм, которые смешиваются в любом порядке",{"children":"Семь форм, которые смешиваются в любом порядке"}],["$","li","Отражения, которые считает видеокарта",{"children":"Отражения, которые считает видеокарта"}],["$","li","Реакция на курсор",{"children":"Реакция на курсор"}],["$","li","Разрешение, которое подстраивается под устройство",{"children":"Разрешение, которое подстраивается под устройство"}]]}]}]]}]
-1c:["$","div",null,{"className":"actions","children":[["$","$L17",null,{"url":null,"name":"Жидкий металл"}],["$","$Lc",null,{"className":"button glass","href":"/projects","children":"Вернуться в музей"}]]}]
-1d:["$","script","script-0",{"src":"/_next/static/chunks/1by0ml_o1okst.js","async":true}]
-1e:["$","script","script-1",{"src":"/_next/static/chunks/3gfn55sd7oy9h.js","async":true}]
-1f:["$","$L3d",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@3e"}]}]
-26:["$","meta","8",{"property":"og:title","content":"Жидкий металл (демо) | VIRON"}]
-27:["$","meta","9",{"property":"og:description","content":"Этюд о хроме в реальном времени. На этом же движке работает металл на сайте."}]
-28:["$","meta","10",{"property":"og:site_name","content":"VIRON"}]
-29:["$","meta","11",{"property":"og:locale","content":"ru_RU"}]
-2a:["$","meta","12",{"property":"og:image","content":"https://cureva-obm.github.io/opengraph-image.png?864f09a4b9f87c0e"}]
-2b:["$","meta","13",{"property":"og:image:type","content":"image/png"}]
-2c:["$","meta","14",{"property":"og:image:width","content":"1200"}]
-2d:["$","meta","15",{"property":"og:image:height","content":"630"}]
-2e:["$","meta","16",{"property":"og:image:alt","content":"VIRON — студия цифрового дизайна и разработки"}]
-2f:["$","meta","17",{"property":"og:type","content":"website"}]
-30:["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}]
-31:["$","meta","19",{"name":"twitter:title","content":"Жидкий металл (демо) | VIRON"}]
-32:["$","meta","20",{"name":"twitter:description","content":"Этюд о хроме в реальном времени. На этом же движке работает металл на сайте."}]
-33:["$","meta","21",{"name":"twitter:image","content":"https://cureva-obm.github.io/opengraph-image.png?864f09a4b9f87c0e"}]
-34:["$","meta","22",{"name":"twitter:image:alt","content":"VIRON — студия цифрового дизайна и разработки"}]
-35:["$","meta","23",{"name":"twitter:image:type","content":"image/png"}]
-36:["$","meta","24",{"name":"twitter:image:width","content":"1200"}]
-37:["$","meta","25",{"name":"twitter:image:height","content":"630"}]
-38:["$","link","26",{"rel":"icon","href":"/icon.svg?icon.2-iii75yl7ljm.svg","sizes":"any","type":"image/svg+xml"}]
-39:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-icon.png?0c5a2df1a8e13181","type":"image/png","sizes":"180x180"}]
-3a:["$","$L3f","28",{}]
-10:300
-3e:null
-3c:true
-10:C
-15:"$undefined"
-12:"$undefined"
-f:"$undefined"
-3b:"$undefined"
-20:"$undefined"
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/12zzghlqdi8c5.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+c:"/_next/static/chunks/3ou027wx46pgi.js"
+d:"/_next/static/chunks/32sagzm1wxfh4.js"
+e:"/_next/static/chunks/1ix9iktug2j1_.js"
+f:"/_next/static/chunks/1850t07zdmmjd.js"
+10:I[15787,["$c","$d","$e","$f"],"default"]
+11:I[35119,["$c","$d","$e","$f"],"default"]
+12:I[22016,["$c","$d","$e","$f"],""]
+13:I[52015,["$c","$d","$e","$f"],"default"]
+14:I[164,["$c","$d","$e","$f"],"default"]
+15:I[97367,["$3"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$3"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3"],"$1b"]
+1d:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"children":[["$","$L10",null,{"names":["drop"]}],["$","section",null,{"className":"section project-head","data-scene":"drop","children":[["$","$L11",null,{"slug":"liquid-metal","first":true}],["$","div",null,{"className":"copy","children":[["$","$L12",null,{"className":"text-link","href":"/projects","children":"Назад в музей"}],["$","h1",null,{"children":"Жидкий металл"}],["$","p",null,{"className":"lead","children":"Этюд о хроме в реальном времени. На этом же движке работает металл на сайте."}],["$","div",null,{"className":"facts","children":[["$","span",null,{"className":"kind","children":"Демо"}],["$","span",null,{"children":"3D"}]]}],["$","$L13",null,{"url":null,"name":"Жидкий металл"}]]}]]}],["$","section",null,{"className":"section metal-section","aria-label":"Демонстрация","children":["$","$L14",null,{}]}],["$","div",null,{"className":"block project-body","data-scene":"quiet","children":[["$","section",null,{"className":"project-row","children":[["$","h2",null,{"children":"Задача"}],["$","div",null,{"children":["$","p",null,{"children":"Превращать один предмет в другой без склеек, какими бы ни были формы."}]}]]}],["$","section",null,{"className":"project-row","children":[["$","h2",null,{"children":"Решение"}],["$","div",null,{"children":["$","p",null,{"children":"Каждая форма задана математическим полем расстояний, а не сеткой. Поля смешиваются в любой пропорции, поэтому ноутбук перетекает в процессор через настоящее жидкое состояние."}]}]]}],["$","section",null,{"className":"project-row","children":[["$","h2",null,{"children":"Возможности"}],["$","div",null,{"children":["$","ul",null,{"children":[["$","li","Семь форм, которые смешиваются в любом порядке",{"children":"Семь форм, которые смешиваются в любом порядке"}],["$","li","Отражения, которые считает видеокарта",{"children":"Отражения, которые считает видеокарта"}],["$","li","Реакция на курсор",{"children":"Реакция на курсор"}],["$","li","Разрешение, которое подстраивается под устройство",{"children":"Разрешение, которое подстраивается под устройство"}]]}]}]]}],false,["$","div",null,{"className":"actions","children":[["$","$L13",null,{"url":null,"name":"Жидкий металл"}],["$","$L12",null,{"className":"button glass","href":"/projects","children":"Вернуться в музей"}]]}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/1ix9iktug2j1_.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1850t07zdmmjd.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$8"}}]]
+9:[["children",{"s":{"n":"slug","t":"d","k":"liquid-metal","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
+1:[["children",{"s":"projects","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#050505"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Жидкий металл (демо) | VIRON"}],["$","meta","1",{"name":"description","content":"Этюд о хроме в реальном времени. На этом же движке работает металл на сайте."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","3",{"rel":"canonical","href":"https://cureva-obm.github.io/projects/liquid-metal"}],["$","meta","4",{"name":"format-detection","content":"telephone=no"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"VIRON"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"black"}],["$","meta","8",{"property":"og:title","content":"Жидкий металл (демо) | VIRON"}],["$","meta","9",{"property":"og:description","content":"Этюд о хроме в реальном времени. На этом же движке работает металл на сайте."}],["$","meta","10",{"property":"og:site_name","content":"VIRON"}],["$","meta","11",{"property":"og:locale","content":"ru_RU"}],["$","meta","12",{"property":"og:image","content":"https://cureva-obm.github.io/opengraph-image.png?f3ae646c581ca245"}],["$","meta","13",{"property":"og:image:type","content":"image/png"}],["$","meta","14",{"property":"og:image:width","content":"1200"}],["$","meta","15",{"property":"og:image:height","content":"630"}],["$","meta","16",{"property":"og:image:alt","content":"VIRON — студия цифрового дизайна и разработки"}],["$","meta","17",{"property":"og:type","content":"website"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Жидкий металл (демо) | VIRON"}],["$","meta","20",{"name":"twitter:description","content":"Этюд о хроме в реальном времени. На этом же движке работает металл на сайте."}],["$","meta","21",{"name":"twitter:image","content":"https://cureva-obm.github.io/opengraph-image.png?f3ae646c581ca245"}],["$","meta","22",{"name":"twitter:image:alt","content":"VIRON — студия цифрового дизайна и разработки"}],["$","meta","23",{"name":"twitter:image:type","content":"image/png"}],["$","meta","24",{"name":"twitter:image:width","content":"1200"}],["$","meta","25",{"name":"twitter:image:height","content":"630"}],["$","link","26",{"rel":"icon","href":"/icon.svg?icon.31rnqygkhww0w.svg","sizes":"any","type":"image/svg+xml"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-icon.png?958805e420a2fdda","type":"image/png","sizes":"180x180"}],["$","$L1d","28",{}]]}]}],null]}],null]}],"p":"$@1e","v":null,"s":"$8"}},"u":"$@1f","b":"-uKUZ2ropzkZAI-fR9J8X"}
+17:null
+1f:true
+8:300
+8:C
+a:"$undefined"
+6:"$undefined"
+1e:"$undefined"
+18:"$undefined"
