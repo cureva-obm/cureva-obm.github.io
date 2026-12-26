@@ -13,10 +13,10 @@ precision highp float; uniform sampler2D T; in vec2 uv; flat in float near; in f
 const QUAD = `#version 300 es
 precision highp float; out vec2 q; void main(){ vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; q = p; gl_Position = vec4(p.x * 2. - 1., p.y * 2. - 1., 0., 1.); }`;
 const MIX = `#version 300 es
-precision highp float; uniform sampler2D A, B, TA, TB, MA, MB; uniform ivec2 G; uniform float t; uniform vec4 V; uniform int mode; in vec2 q; out vec4 o;
+precision highp float; uniform sampler2D A, B, TA, TB, MA, MB; uniform ivec2 G, GB; uniform float t; uniform vec4 V; uniform int mode; in vec2 q; out vec4 o;
 void main(){ vec2 f = (vec2(q.x, 1. - q.y) - V.xy) / V.zw; if (mode == 0) { o = vec4(texture(TA, f).rgb, 1.); return; } vec3 ta = texture(TA, f).rgb, tb = texture(TB, f).rgb, plain = mix(ta, tb, t); if (mode == 1) { o = vec4(plain, 1.); return; }
   // открывшийся фон берём из того кадра, где в этом месте тоже фон, а не часы
-  ivec2 k = clamp(ivec2(f * vec2(G)), ivec2(0), G - 1); float za = texelFetch(MA, k, 0).b, zb = texelFetch(MB, k + ivec2(0, G.y), 0).b; plain = mix(ta, tb, clamp(t + smoothstep(.12, .3, za - zb) - smoothstep(.12, .3, zb - za), 0., 1.));
+  ivec2 k = clamp(ivec2(f * vec2(G)), ivec2(0), G - 1); float za = texelFetch(MA, k, 0).b, zb = texelFetch(MB, clamp(ivec2(f * vec2(GB)), ivec2(0), GB - 1) + ivec2(0, GB.y), 0).b; plain = mix(ta, tb, clamp(t + smoothstep(.12, .3, za - zb) - smoothstep(.12, .3, zb - za), 0., 1.));
   ivec2 p = ivec2(gl_FragCoord.xy); vec4 a = texelFetch(A, p, 0), b = texelFetch(B, p, 0); float pa = floor(a.a * 255. + .5), pb = floor(b.a * 255. + .5), ca = floor(pa / 16.), cb = floor(pb / 16.), na = pa - ca * 16., nb = pb - cb * 16.; ca /= 15.; cb /= 15.; float d = sign(na - nb) * max(abs(na - nb) - 1., 0.) / max(max(na, nb), 2.), wa = (1. - t) * (na > 0. ? (.015 + ca * ca) * (1. + 7. * smoothstep(.10, .35, d)) : 0.), wb = t * (nb > 0. ? (.015 + cb * cb) * (1. + 7. * smoothstep(.10, .35, -d)) : 0.), w = wa + wb;
   o = vec4(w > .0002 ? (a.rgb * wa + b.rgb * wb) / w : plain, 1.); }`;
 export class Flow {
@@ -35,13 +35,13 @@ export class Flow {
     this.fbo = [0, 1].map(() => { const t = g.createTexture(), f = g.createFramebuffer(), d = g.createRenderbuffer(); g.bindTexture(g.TEXTURE_2D, t); g.texStorage2D(g.TEXTURE_2D, 1, g.RGBA8, w, h); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.NEAREST], [g.TEXTURE_MAG_FILTER, g.NEAREST]]) g.texParameteri(g.TEXTURE_2D, k, v); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); g.bindRenderbuffer(g.RENDERBUFFER, d); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT24, w, h); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, d); return { t, f, d }; }); }
   // V: [x, y, w, h] кадра в долях холста; t: 0..1 между кадрами a и b
   draw(a, b, t, V, linked) {
-    const g = this.g, A = this.tex.get(a), B = b == null ? null : this.tex.get(b); if (!A || this.lost) return false; const bind = (n, x, u) => { g.activeTexture(g.TEXTURE0 + n); g.bindTexture(g.TEXTURE_2D, x); g.uniform1i(u, n); }; const warp = B && t > .001 && linked && A.map && B.map;
+    const g = this.g, A = this.tex.get(a), B = b == null ? null : this.tex.get(b); if (!A || this.lost) return false; const bind = (n, x, u) => { g.activeTexture(g.TEXTURE0 + n); g.bindTexture(g.TEXTURE_2D, x); g.uniform1i(u, n); }; const warp = !this.simple && B && t > .001 && linked && A.map && B.map; if (this.simple && B) { t = Math.max(0, Math.min(1, (t - .2) / .6)); t = t * t * (3 - 2 * t); } // simple: видеокарта не успевает, соседние кадры просто сменяют друг друга
     g.viewport(0, 0, this.cv.width, this.cv.height);
     if (warp) {
       this.target(); const { p, u } = this.mesh, zm = Math.max(A.scale[2], B.scale[5]); g.useProgram(p); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.uniform4fv(u.V, V);
       for (const [k, X, row, s, r] of [[0, A, 0, 0, t], [1, B, 1, 3, 1 - t]]) { g.bindFramebuffer(g.FRAMEBUFFER, this.fbo[k].f); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); bind(0, X.map, u.M); bind(1, X.im, u.T); g.uniform2i(u.G, X.gw, X.gh); g.uniform1i(u.row, row); g.uniform3f(u.S, X.scale[s], X.scale[s + 1], 1); g.uniform1f(u.zk, Math.sqrt(X.scale[s + 2] / zm)); g.uniform1f(u.t, r); g.drawArrays(g.TRIANGLES, 0, X.gw * X.gh * 6); }
       g.disable(g.DEPTH_TEST); g.bindFramebuffer(g.FRAMEBUFFER, null);
     }
-    const { p, u } = this.mix; g.useProgram(p); bind(2, A.im, u.TA); bind(3, (B || A).im, u.TB); bind(0, warp ? this.fbo[0].t : A.im, u.A); bind(1, warp ? this.fbo[1].t : A.im, u.B); if (warp) { bind(4, A.map, u.MA); bind(5, B.map, u.MB); g.uniform2i(u.G, A.gw, A.gh); } else { bind(4, A.im, u.MA); bind(5, A.im, u.MB); } g.uniform1f(u.t, t); g.uniform4fv(u.V, V); g.uniform1i(u.mode, warp ? 2 : B && t > .001 ? 1 : 0); g.drawArrays(g.TRIANGLES, 0, 3); return true;
+    const { p, u } = this.mix; g.useProgram(p); bind(2, A.im, u.TA); bind(3, (B || A).im, u.TB); bind(0, warp ? this.fbo[0].t : A.im, u.A); bind(1, warp ? this.fbo[1].t : A.im, u.B); if (warp) { bind(4, A.map, u.MA); bind(5, B.map, u.MB); g.uniform2i(u.G, A.gw, A.gh); g.uniform2i(u.GB, B.gw, B.gh); } else { bind(4, A.im, u.MA); bind(5, A.im, u.MB); } g.uniform1f(u.t, t); g.uniform4fv(u.V, V); g.uniform1i(u.mode, warp ? 2 : B && t > .001 ? 1 : 0); g.drawArrays(g.TRIANGLES, 0, 3); return true;
   }
 }

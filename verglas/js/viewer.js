@@ -2,7 +2,7 @@
 import * as THREE from '../lib/three.module.min.js';
 import { GLTFLoader } from '../lib/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../lib/meshopt_decoder.module.js';
-import { DIALS, CASES, grab, touch } from './data.js';
+import { DIALS, CASES, grab, touch, light } from './data.js';
 const R = Math.PI / 180, TAU = Math.PI * 2, mix = (a, b, t) => a + (b - a) * t;
 export const VIEWS = {                          // yaw, pitch, расстояние (в радиусах часов), смещение цели, сдвиг вправо от текста
   whole: { name: 'Часы целиком', y: -26, p: 9, d: 8.6, t: [0, 0, 0], s: .03 },
@@ -14,7 +14,7 @@ export const VIEWS = {                          // yaw, pitch, расстоян�
 };
 export class Viewer {
   constructor(canvas, film, busy = () => false) {
-    this.cv = canvas; this.film = film; moving = busy; this.ready = false; this.t0 = performance.now(); this.yaw = 0; this.pitch = 0; this.vy = 0; this.vp = 0; this.view = 'whole'; this.cur = { d: 8.6, x: 0, y: 0, z: 0, s: .03 }; this.free = 0; this.drag = null; this.q = 1; this.max = touch ? (navigator.deviceMemory || 8) <= 4 ? 1.6 : 2 : 2; // верхняя плотность точек; q снижает её сам, если телефон не успевает
+    this.cv = canvas; this.film = film; moving = busy; this.ready = false; this.t0 = performance.now(); this.yaw = 0; this.pitch = 0; this.vy = 0; this.vp = 0; this.view = 'whole'; this.cur = { d: 8.6, x: 0, y: 0, z: 0, s: .03 }; this.free = 0; this.drag = null; this.q = 1; this.max = light ? (navigator.deviceMemory || 8) <= 4 ? 1.4 : 1.7 : 2; // верхняя плотность точек; q снижает её сам, если телефон не успевает
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.setClearColor(0, 0);
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 1, .02, 60); this.pivot = new THREE.Group(); this.scene.add(this.pivot); this.scene.environmentIntensity = 1.15;
     const k = new THREE.DirectionalLight(0xffe2bd, 2.4); k.position.set(-3, 5, 6); this.scene.add(k); const f = new THREE.DirectionalLight(0x86bfd8, .5); f.position.set(5, -2, -3); this.scene.add(f);
@@ -46,13 +46,13 @@ export class Viewer {
     if (this.mat.Dial) { const t = await this.tl.loadAsync('img/dial-ao.webp').catch(() => null); if (t) { t.flipY = false; t.anisotropy = 8; this.mat.Dial.aoMap = t; this.mat.Dial.aoMapIntensity = .85; } } // тени меток и камней на циферблате
     // шейдеры и текстуры заранее: иначе первый кадр 3D в конце фильма заметно задумывается
     await this.style('burgundy', 'gold'); await breath(); await this.r.compileAsync(this.scene, this.cam); const T = new Set(); this.scene.traverse(n => { for (const m of n.isMesh ? [].concat(n.material) : []) for (const k in m) if (m[k]?.isTexture && m[k] !== this.scene.environment) T.add(m[k]); });
-    for (const t of T) { try { await t.image.decode?.(); } catch { /* раскодируется при загрузке в видеопамять */ } await breath(); this.r.initTexture(t); } this.ready = true;
+    for (const t of T) { try { await t.image.decode?.(); if (light && t.image.naturalWidth > 1024) { t.image = await createImageBitmap(t.image, { resizeWidth: 1024, resizeHeight: Math.round(1024 * t.image.naturalHeight / t.image.naturalWidth), resizeQuality: 'high', colorSpaceConversion: 'none' }); t.needsUpdate = true; } } catch { /* раскодируется при загрузке в видеопамять */ } await breath(); this.r.initTexture(t); } this.ready = true;
   }
   async style(dial, kase) {
     const c = CASES[kase]; for (const n of ['CasePolished', 'CaseBrushed', 'CaseBrushedRadial']) this.mat[n]?.color.setRGB(...c.metal); for (const n of ['AccentGold', 'AccentGoldSatin']) this.mat[n]?.color.setRGB(...c.accent);
     const m = this.mat.Dial; if (!m || this.dial === dial) return; m.clearcoat = .12; this.dial = dial; const t = this.tex[dial] ||= await this.tl.loadAsync(`img/dial-${dial}.webp`); if (this.dial !== dial) return; t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; m.map = t; m.metalness = dial === 'ivory' ? .15 : .82; m.needsUpdate = true;
   }
-  size() { const w = this.cv.clientWidth, h = this.cv.clientHeight, q = Math.min(devicePixelRatio || 1, this.max) * this.q; this.r.setPixelRatio(q); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.w = w; this.h = h; }
+  size() { const w = this.cv.clientWidth, h = this.cv.clientHeight, q = Math.min(devicePixelRatio || 1, this.max) * this.q; if (w === this.w && h === this.h && q === this.pr) return; this.pr = q; /* телефон шлёт resize, когда прячется адресная строка: холст не пересоздаём */ this.r.setPixelRatio(q); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.w = w; this.h = h; }
   go(v) { this.view = v; this.target = VIEWS[v]; this.vy = 0; this.yaw = ((this.yaw + 180) % 360 + 360) % 360 - 180; if (Math.abs(this.target.y - this.yaw) > 180) this.yaw += this.target.y > this.yaw ? 360 : -360; }
   // Ровный ход важнее лишних точек: если кадры идут реже 38 в секунду, плотность падает на ступень. Не помогло (экран сам ограничен 30 кадрами,
   // например в режиме энергосбережения), значит дело не в видеокарте: возвращаем прежнюю чёткость и больше не трогаем.

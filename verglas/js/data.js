@@ -57,3 +57,4 @@ export const STATES = { new: ['Принят', 'Новый'], confirmed: ['Под
 // запрос с повтором: в мобильной сети он может оборваться
 export const grab = async (u, n = 4) => { for (let k = 1; ; k++) try { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r; } catch (e) { if (k >= n) throw e; await new Promise(z => setTimeout(z, 400 * k * k)); } };
 export const touch = matchMedia('(pointer:coarse)').matches;
+export const light = /[?&]light/.test(location.search) || touch && /Android|Harmony/i.test(navigator.userAgent) && !/[?&]full/.test(location.search); // Android: лёгкий фильм в движении, полный кадр при остановке
