@@ -14,7 +14,7 @@ export const VIEWS = {                          // yaw, pitch, расстоян�
 };
 export class Viewer {
   constructor(canvas, film, busy = () => false) {
-    this.cv = canvas; this.film = film; moving = busy; this.ready = false; this.t0 = performance.now(); this.yaw = 0; this.pitch = 0; this.vy = 0; this.vp = 0; this.view = 'whole'; this.cur = { d: 8.6, x: 0, y: 0, z: 0, s: .03 }; this.free = 0; this.drag = null; this.q = 1; this.max = light ? (navigator.deviceMemory || 8) <= 4 ? 1.4 : 1.7 : 2; // верхняя плотность точек; q снижает её сам, если телефон не успевает
+    this.cv = canvas; this.film = film; moving = busy; this.ready = false; this.t0 = performance.now(); this.yaw = 0; this.pitch = 0; this.vy = 0; this.vp = 0; this.view = 'whole'; this.cur = { d: 8.6, x: 0, y: 0, z: 0, s: .03 }; this.free = 0; this.drag = null; this.q = light ? .7 : 1; this.max = light ? (navigator.deviceMemory || 8) <= 4 ? 1.4 : 1.7 : 2; // верхняя плотность точек; q снижает её сам, если телефон не успевает
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.setClearColor(0, 0);
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 1, .02, 60); this.pivot = new THREE.Group(); this.scene.add(this.pivot); this.scene.environmentIntensity = 1.15;
     const k = new THREE.DirectionalLight(0xffe2bd, 2.4); k.position.set(-3, 5, 6); this.scene.add(k); const f = new THREE.DirectionalLight(0x86bfd8, .5); f.position.set(5, -2, -3); this.scene.add(f);
@@ -34,7 +34,7 @@ export class Viewer {
   }
   async load() {
     // Всё по частям, с передышкой между шагами: пока модель готовится, фильм на экране не должен запинаться.
-    await breath(); this.scene.environment = this.studio(); const txt = await (await grab('models/watch.json')).text(), i0 = txt.indexOf('"glb"'), i1 = txt.indexOf('"', txt.indexOf(':', i0)) + 1, n64 = txt.lastIndexOf('"') - i1, step = 1 << 17, bin = new Uint8Array(Math.floor(n64 / 4) * 3); let end = 0;
+    await breath(6000); this.scene.environment = this.studio(); const txt = await (await grab(light ? 'models/watch-s.json' : 'models/watch.json')).text(), i0 = txt.indexOf('"glb"'), i1 = txt.indexOf('"', txt.indexOf(':', i0)) + 1, n64 = txt.lastIndexOf('"') - i1, step = 1 << 17, bin = new Uint8Array(Math.floor(n64 / 4) * 3); let end = 0;
     for (let i = 0; i < n64; i += step) { await breath(); const c = atob(txt.slice(i1 + i, i1 + Math.min(n64, i + step))); for (let j = 0; j < c.length; j++) bin[end + j] = c.charCodeAt(j); end += c.length; }
     const L = new GLTFLoader(); L.setMeshoptDecoder({ supported: MeshoptDecoder.supported, ready: MeshoptDecoder.ready, decodeGltfBufferAsync: async (...a) => { await breath(); return MeshoptDecoder.decodeGltfBufferAsync(...a); } }); L.register(p => { p.textureLoader = new THREE.TextureLoader(p.options.manager); return { name: 'img' }; }); await breath(); const g = await L.parseAsync(bin.buffer.slice(0, end), ''), o = g.scene, holder = new THREE.Group(); holder.rotation.x = Math.PI / 2; holder.position.z = this.film.piv; holder.add(o); this.pivot.add(holder); this.mat = {}; this.node = {};
     o.traverse(n => { if (n.name && /^(Hand[HMS]|Tourbillon|Balance|Rotor|BalanceBack)$/.test(n.name)) { this.node[n.name] = n; n.userData.q = n.quaternion.clone(); } if (n.isMesh) for (const m of [].concat(n.material)) this.mat[m.name.replace(/\.\d+$/, '')] = m; });
@@ -46,24 +46,34 @@ export class Viewer {
     if (this.mat.Dial) { const t = await this.tl.loadAsync('img/dial-ao.webp').catch(() => null); if (t) { t.flipY = false; t.anisotropy = 8; this.mat.Dial.aoMap = t; this.mat.Dial.aoMapIntensity = .85; } } // тени меток и камней на циферблате
     // шейдеры и текстуры заранее: иначе первый кадр 3D в конце фильма заметно задумывается
     await this.style('burgundy', 'gold'); await breath(); await this.r.compileAsync(this.scene, this.cam); const T = new Set(); this.scene.traverse(n => { for (const m of n.isMesh ? [].concat(n.material) : []) for (const k in m) if (m[k]?.isTexture && m[k] !== this.scene.environment) T.add(m[k]); });
-    for (const t of T) { try { await t.image.decode?.(); if (light && t.image.naturalWidth > 1024) { t.image = await createImageBitmap(t.image, { resizeWidth: 1024, resizeHeight: Math.round(1024 * t.image.naturalHeight / t.image.naturalWidth), resizeQuality: 'high', colorSpaceConversion: 'none' }); t.needsUpdate = true; } } catch { /* раскодируется при загрузке в видеопамять */ } await breath(); this.r.initTexture(t); } this.ready = true;
+    for (const t of T) { try { await t.image.decode?.(); } catch { /* раскодируется при загрузке в видеопамять */ } await breath(); this.r.initTexture(t); } await this.warm(); this.ready = true;
+  }
+  // Первая отрисовка каждой детали заставляет видеокарту собирать программы и принимать вершины. Делаем это заранее и порциями, в уголке спрятанного холста:
+  // иначе всё разом приходится на появление часов, и картинка замирает.
+  async warm() {
+    const M = [], r = this.r; this.scene.traverse(n => { if (n.isMesh) M.push([n, n.visible, n.frustumCulled]); }); this.cam.position.set(0, 0, 9); this.cam.rotation.set(0, 0, 0); this.cam.updateProjectionMatrix(); r.setScissor(0, 0, 4, 4); r.setScissorTest(true);
+    for (let i = 0; i < M.length; i += 2) { await breath(); for (const [n] of M) n.visible = false; for (const [n] of M.slice(i, i + 2)) { n.visible = true; n.frustumCulled = false; } r.render(this.scene, this.cam); for (const [n, v, c] of M) { n.visible = v; n.frustumCulled = c; } }
+    r.setScissorTest(false); r.clear();
   }
   async style(dial, kase) {
     const c = CASES[kase]; for (const n of ['CasePolished', 'CaseBrushed', 'CaseBrushedRadial']) this.mat[n]?.color.setRGB(...c.metal); for (const n of ['AccentGold', 'AccentGoldSatin']) this.mat[n]?.color.setRGB(...c.accent);
-    const m = this.mat.Dial; if (!m || this.dial === dial) return; m.clearcoat = .12; this.dial = dial; const t = this.tex[dial] ||= await this.tl.loadAsync(`img/dial-${dial}.webp`); if (this.dial !== dial) return; t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; m.map = t; m.metalness = dial === 'ivory' ? .15 : .82; m.needsUpdate = true;
+    const m = this.mat.Dial; if (!m || this.dial === dial) return; m.clearcoat = .12; this.dial = dial; const t = this.tex[dial] ||= await this.tl.loadAsync(`img/dial-${dial}${light ? '-s' : ''}.webp`); if (this.dial !== dial) return; t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; m.map = t; m.metalness = dial === 'ivory' ? .15 : .82; m.needsUpdate = true;
   }
   size() { const w = this.cv.clientWidth, h = this.cv.clientHeight, q = Math.min(devicePixelRatio || 1, this.max) * this.q; if (w === this.w && h === this.h && q === this.pr) return; this.pr = q; /* телефон шлёт resize, когда прячется адресная строка: холст не пересоздаём */ this.r.setPixelRatio(q); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.w = w; this.h = h; }
   go(v) { this.view = v; this.target = VIEWS[v]; this.vy = 0; this.yaw = ((this.yaw + 180) % 360 + 360) % 360 - 180; if (Math.abs(this.target.y - this.yaw) > 180) this.yaw += this.target.y > this.yaw ? 360 : -360; }
   // Ровный ход важнее лишних точек: если кадры идут реже 38 в секунду, плотность падает на ступень. Не помогло (экран сам ограничен 30 кадрами,
   // например в режиме энергосбережения), значит дело не в видеокарте: возвращаем прежнюю чёткость и больше не трогаем.
   govern(ms) {
-    if (this.fixed || !this.on || ms > 400) { this.gn = -12; this.gs = 0; return; } this.gn = (this.gn ?? -12) + 1; if (this.gn <= 0) { this.gs = 0; return; } this.gs += ms; if (this.gn < 40) return; const a = this.gs / this.gn; this.gn = -12;
-    if (this.was) { if (a > this.was.a * .92) { this.q = this.was.q; this.was = null; this.fixed = true; this.size(); return; } this.was = null; }
-    if (a > 26 && this.q > .5) { this.was = { a, q: this.q }; this.q = Math.max(.5, this.q * (a > 45 ? .66 : .82)); this.size(); }
+    if (!ms) return; if (this.fixed || !this.on || ms > 400) { this.gn = -12; this.gs = 0; return; } this.gn = (this.gn ?? -12) + 1; if (this.gn <= 0) { this.gs = 0; if (ms > 45) this.gn = Math.min(0, this.gn + 3); return; } this.gs += ms; if (this.gn < 40 && (this.gs < 600 || this.gn < 6)) return; const a = this.gs / this.gn; this.gn = -12; // медленному телефону решение нужно за полсекунды, а не за сорок кадров
+    if (this.was) { if (a > this.was.a * .92) { this.q = this.was.q; this.was = null; this.fixed = this.calm = true; this.size(); return; } this.was = null; }
+    if (a > 26 && this.q > .5) { this.was = { a, q: this.q }; this.q = Math.max(.5, this.q * (a > 45 ? .66 : .82)); this.size(); this.up = false; }
+    else if (light && this.up !== false && this.q < 1 && a < 19) { this.q = Math.min(1, this.q * 1.2); this.size(); } // на Android начинаем с запасом и поднимаем чёткость, пока телефон успевает
+    else this.calm = true; // чёткость под этот телефон подобрана: дальше можно беречь батарею
   }
   // f: положение фильма (кадр), out: 0..1 отъезд после фильма
   render(f, out, set, dt) {
-    if (!this.ready) return; const now = performance.now(); this.govern(now - (this.tick || now)); this.tick = now; const F = this.film, D = F[set].dive, asp = this.w / this.h, fa = F[set].w / F[set].h, i = Math.max(0, Math.min(D.length - 1, f - F.dive)), k = Math.floor(i), n = Math.min(k + 1, D.length - 1), u = i - k, cz = mix(D[k][0], D[n][0], u), tm = mix(D[k][1], D[n][1], u), sy = mix(D[k][2], D[n][2], u);
+    if (!this.ready) return; const now = performance.now(), T = this.target, still = light && this.calm && !this.drag && Math.abs(this.vy) < .02 && f === this.f0 && out === this.o0 && (!T || Math.abs(T.y - this.yaw) + Math.abs(T.p - this.pitch) < .3); this.f0 = f; this.o0 = out; // часы стоят, движется только механизм: на Android хватает половины кадров, зато телефон не греется и листается легче
+    if (still && (this.odd = !this.odd)) { this.lag = dt; this.tick = 0; return; } dt += this.lag || 0; this.lag = 0; this.govern(this.tick ? now - this.tick : still ? 0 : 500); this.tick = now; const F = this.film, D = F[set].dive, asp = this.w / this.h, fa = F[set].w / F[set].h, i = Math.max(0, Math.min(D.length - 1, f - F.dive)), k = Math.floor(i), n = Math.min(k + 1, D.length - 1), u = i - k, cz = mix(D[k][0], D[n][0], u), tm = mix(D[k][1], D[n][1], u), sy = mix(D[k][2], D[n][2], u);
     const tx = set === 'd' ? tm : tm * fa, ty = set === 'd' ? tm / fa : tm, tv = asp > fa ? tx / asp : ty, e = out * out * (3 - 2 * out), wide = asp > 1, V = this.target;
     if (V) { const s = 1 - Math.exp(-dt * 3.4); this.yaw = mix(this.yaw, V.y, s); this.pitch = mix(this.pitch, V.p, s); const c = this.cur, g = wide ? 1 : V.d > 5 ? 1.32 : 1.12; c.d = mix(c.d, V.d * g, s); c.x = mix(c.x, V.t[0], s); c.y = mix(c.y, V.t[1], s); c.z = mix(c.z, V.t[2], s); c.s = mix(c.s, V.s, s); }
     else if (!this.drag) { this.yaw += this.vy; this.vy *= Math.exp(-dt * 3); }
@@ -78,7 +88,7 @@ export class Viewer {
 }
 let moving = () => false; // зритель листает фильм: подготовка 3D ждёт паузы, но не дольше полутора секунд на шаг
 const pause = () => new Promise(r => { let n = 0; const f = () => { if (!n++) setTimeout(r); }; requestAnimationFrame(f); setTimeout(f, 60); });  // дождаться, пока браузер покажет очередной кадр
-const breath = async () => { const t = performance.now(); do await pause(); while (moving() && performance.now() - t < 1500); };
+const breath = async (most = 1500) => { const t = performance.now(); do await pause(); while (moving() && performance.now() - t < most); };
 // Тени в щелях запечены в вершинах (цвет COLOR_0). Закрытые места видят не студию, а соседний металл, поэтому темнеют в его же тон.
 function contact(m) {
   m.onBeforeCompile = s => {
