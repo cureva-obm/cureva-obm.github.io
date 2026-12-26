@@ -2,4 +2,4 @@
 :HL["/fonts/geologica-cyrillic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 :HL["/fonts/geologica-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"MD4BQqilS4bfQQGb1-BWV","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Zcw-PU-LZ316fg6vaOmIe","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
