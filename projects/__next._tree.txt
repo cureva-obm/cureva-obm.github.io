@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/40plkwmbbfl9p.css","style"]
+:HL["/_next/static/chunks/2bsqp_-3my4o8.css","style"]
 :HL["/fonts/geologica-cyrillic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 :HL["/fonts/geologica-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
-0:{"b":"Y_cf9D1dg_bMU__2Ylsrj","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"aiDabaSfaR8kmi0m4GIwb","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
