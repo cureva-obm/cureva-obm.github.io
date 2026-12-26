@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/0i1_x41pddiza.js"
+3:"/_next/static/chunks/3s_j77tvdn_mo.js"
+4:I[42012,["$2","$3"],"default"]
+5:I[82825,["$2","$3"],"default"]
+6:I[70119,["$2","$3"],"default"]
+7:"/_next/static/chunks/12zzghlqdi8c5.js"
+8:I[39756,["$7"],"default"]
+9:I[37457,["$7"],"default"]
+a:"/_next/static/chunks/38n4noec653zb.js"
+b:"/_next/static/chunks/0b6f9wuik8f5o.js"
+c:I[15787,["$2","$3","$a","$b"],"default"]
+e:"/_next/static/chunks/221olpikyyo46.js"
+f:I[59365,["$2","$3","$e","$b"],"default"]
+10:I[22016,["$2","$3","$a","$b"],""]
+11:I[66274,["$2","$3"],"default"]
+12:I[93610,["$2","$3"],"default"]
+13:I[69222,["$2","$3"],"default"]
+:HL["/_next/static/chunks/026cz80-ohmg3.css","style"]
+:HL["/fonts/geologica-cyrillic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/fonts/geologica-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+d:[["$","source",null,{"media":"(min-width: 761px) and (min-height: 521px) and (min-aspect-ratio: 901/1000)","srcSet":"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="}],["$","img",null,{"src":"/stills/shape-sculpture.webp","alt":"","width":1080,"height":1200,"loading":"eager","fetchPriority":"high","decoding":"sync"}]]
+15:X
+0:{"t":{"t":{"s":"","h":262160,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/026cz80-ohmg3.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0i1_x41pddiza.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3s_j77tvdn_mo.js","async":true}]],["$","html",null,{"lang":"ru","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(localStorage.getItem('viron-motion')==='off')document.documentElement.dataset.motion='off'}catch(e){}"}}],["$","link",null,{"rel":"preload","href":"/fonts/geologica-cyrillic.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/fonts/geologica-latin.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Перейти к содержанию"}],["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{}],["$","main",null,{"id":"main","children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","div",null,{"className":"page","children":["$","$L9",null,{}]}],"templateStyles":[],"templateScripts":null,"notFound":[["$","section",null,{"className":"section lost","data-scene":"lost","children":[["$","$Lc",null,{"names":["lost"]}],["$","span",null,{"className":"still","children":["$","span",null,{"className":"lit","children":[["$","picture",null,{"children":"$d"}],["$","$Lf",null,{"name":"shape-sculpture"}]]}]}],["$","div",null,{"className":"copy","children":[["$","h1",null,{"style":{"fontSize":"var(--title-2)"},"children":"Такой страницы нет"}],["$","p",null,{"className":"lead","children":"Возможно, в адресе опечатка или страница переехала."}],["$","div",null,{"className":"actions","children":[["$","$L10",null,{"className":"button chrome","href":"/","children":"На главную"}],["$","$L10",null,{"className":"button glass","href":"/projects","children":"Войти в музей"}]]}]]}]]}],[]]}]}],["$","footer",null,{"className":"footer","children":[["$","svg",null,{"className":"footer-logo","viewBox":"0 0 365 84","preserveAspectRatio":"xMinYMid meet","fill":"currentColor","fillRule":"evenodd","role":"img","aria-label":"VIRON","children":[["$","path",null,{"d":"M0 0H16L33.13 40.01A14 14 0 0 0 58.87 40.01L76 0H92L56 84H36Z"}],["$","circle",null,{"cx":"46","cy":"34.5","r":"9"}],[["$","path","M106 0H122V84H106Z",{"d":"M106 0H122V84H106Z"}],["$","path","M140 0H176A26 26 0 0 1 181.6 51.4L195.6 84H178.2L164.2 52H156V84H140ZM156 16V36H176A10 10 0 0 0 176 16Z",{"d":"M140 0H176A26 26 0 0 1 181.6 51.4L195.6 84H178.2L164.2 52H156V84H140ZM156 16V36H176A10 10 0 0 0 176 16Z"}],["$","path","M252 0A42 42 0 1 1 252 84A42 42 0 1 1 252 0ZM252 16A26 26 0 1 0 252 68A26 26 0 1 0 252 16Z",{"d":"M252 0A42 42 0 1 1 252 84A42 42 0 1 1 252 0ZM252 16A26 26 0 1 0 252 68A26 26 0 1 0 252 16Z"}],["$","path","M312 0H329L349 46.7V0H365V84H348L328 37.3V84H312Z",{"d":"M312 0H329L349 46.7V0H365V84H348L328 37.3V84H312Z"}]]]}],["$","nav",null,{"aria-label":"Меню в подвале","children":[[["$","$L10","/projects",{"href":"/projects","children":"Проекты"}],["$","$L10","/services",{"href":"/services","children":"Услуги"}],["$","$L10","/about",{"href":"/about","children":"О студии"}]],["$","$L10",null,{"href":"/review","children":"Бесплатный разбор"}],["$","$L10",null,{"href":"/contact","children":"Контакты"}]]}],["$","ul",null,{"children":[["$","li","https://t.me/cureva",{"children":["$","a",null,{"href":"https://t.me/cureva","target":"_blank","rel":"noopener noreferrer","children":["@cureva",["$","span",null,{"className":"sr-only","children":[": ","Владислав Морозов"," в Telegram, откроется в новой вкладке"]}]]}]}],["$","li","https://t.me/senchikthis",{"children":["$","a",null,{"href":"https://t.me/senchikthis","target":"_blank","rel":"noopener noreferrer","children":["@senchikthis",["$","span",null,{"className":"sr-only","children":[": ","Сенчик"," в Telegram, откроется в новой вкладке"]}]]}]}]]}],["$","$L11",null,{}]]}],["$","$L12",null,{}],["$","$L13",null,{}]]}]]}]]}],"p":"$@14","v":null,"s":"$15"}}},"u":"$@16","b":"33ehWBfF6NZUCZd5RYAwZ"}
+15:300
+16:true
+15:C
+14:"$undefined"
